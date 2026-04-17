@@ -85,12 +85,12 @@ Ngo-Management-System/
 ### Backend Setup
 cd Backend
 npm install
-cp .env.example .env
+cp .env
 npm run dev
 ### Frontend Setup
 cd Frontend/Ngo_system_frontend
 npm install
-cp .env.example .env
+cp .env
 npm run dev
 ## Security
 * JWT Authentication
