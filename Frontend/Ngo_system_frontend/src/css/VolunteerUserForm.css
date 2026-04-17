@@ -1,0 +1,1230 @@
+/* VolunteerUserForm.css */
+/* This CSS only affects the volunteer form component */
+
+/* Reset only for this form */
+.volunteer-user-form * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.volunteer-user-form {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    padding: 20px;
+}
+
+/* Toast Notifications */
+.volunteer-user-form .toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.volunteer-user-form .toast {
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: formSlideIn 0.3s ease;
+    border-left: 4px solid;
+}
+
+.volunteer-user-form .toast.success {
+    border-left-color: #10b981;
+}
+
+.volunteer-user-form .toast.error {
+    border-left-color: #ef4444;
+}
+
+.volunteer-user-form .toast-icon {
+    flex-shrink: 0;
+}
+
+.volunteer-user-form .toast.success .toast-icon {
+    color: #10b981;
+}
+
+.volunteer-user-form .toast.error .toast-icon {
+    color: #ef4444;
+}
+
+.volunteer-user-form .toast-message {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.4;
+}
+
+/* Form Layout */
+.volunteer-user-form .form-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    min-height: calc(100vh - 40px);
+}
+
+/* Sidebar */
+.volunteer-user-form .form-sidebar {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.volunteer-user-form .sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.volunteer-user-form .logo-icon {
+    color: #ef4444;
+    width: 32px;
+    height: 32px;
+}
+
+.volunteer-user-form .sidebar-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.volunteer-user-form .tagline {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Volunteer Profile */
+.volunteer-user-form .volunteer-profile {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .profile-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.volunteer-user-form .profile-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.volunteer-user-form .volunteer-id {
+    font-size: 12px;
+    color: #64748b;
+    font-family: 'Monaco', 'Courier New', monospace;
+    margin-bottom: 4px;
+}
+
+.volunteer-user-form .profile-contacts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.volunteer-user-form .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Steps */
+.volunteer-user-form .sidebar-steps {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.volunteer-user-form .step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.volunteer-user-form .step-item:hover:not(.active) {
+    background: #f8fafc;
+}
+
+.volunteer-user-form .step-item.active {
+    background: #dbeafe;
+    border: 1px solid #2563eb;
+}
+
+.volunteer-user-form .step-item.completed {
+    opacity: 0.8;
+}
+
+.volunteer-user-form .step-indicator {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.volunteer-user-form .step-item.active .step-indicator {
+    background: #2563eb;
+    color: white;
+}
+
+.volunteer-user-form .step-item.completed .step-indicator {
+    background: #10b981;
+    color: white;
+}
+
+.volunteer-user-form .step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.volunteer-user-form .step-number {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.volunteer-user-form .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.volunteer-user-form .step-active-indicator {
+    width: 4px;
+    height: 20px;
+    background: #2563eb;
+    border-radius: 2px;
+    position: absolute;
+    right: -2px;
+}
+
+.volunteer-user-form .sidebar-footer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .security-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #64748b;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 4px;
+}
+
+/* Main Content */
+.volunteer-user-form .form-main {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.volunteer-user-form .form-header {
+    padding: 30px 40px;
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(to right, #f8fafc, #f0f9ff);
+}
+
+.volunteer-user-form .header-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.volunteer-user-form .subtitle {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.volunteer-user-form .form-progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.volunteer-user-form .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.volunteer-user-form .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.volunteer-user-form .progress-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    min-width: 80px;
+}
+
+/* Form Content */
+.volunteer-user-form .form-content {
+    padding: 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.volunteer-user-form .form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.volunteer-user-form .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.volunteer-user-form .section-icon {
+    width: 56px;
+    height: 56px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.volunteer-user-form .section-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.volunteer-user-form .section-header p {
+    font-size: 15px;
+    color: #475569;
+}
+
+/* Form Elements */
+.volunteer-user-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.volunteer-user-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.volunteer-user-form .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.volunteer-user-form .required {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.volunteer-user-form input,
+.volunteer-user-form select,
+.volunteer-user-form textarea {
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e293b;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.volunteer-user-form input:focus,
+.volunteer-user-form select:focus,
+.volunteer-user-form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.volunteer-user-form input::placeholder {
+    color: #94a3b8;
+}
+
+.volunteer-user-form .input-with-icon {
+    position: relative;
+}
+
+.volunteer-user-form .input-with-icon svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.volunteer-user-form .input-with-icon input {
+    padding-left: 44px;
+}
+
+.volunteer-user-form .input-with-suffix {
+    position: relative;
+}
+
+.volunteer-user-form .input-suffix {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 14px;
+}
+
+.volunteer-user-form .input-with-prefix {
+    position: relative;
+}
+
+.volunteer-user-form .input-prefix {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.volunteer-user-form .input-with-prefix input {
+    padding-left: 36px;
+}
+
+/* Location Actions */
+.volunteer-user-form .location-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.volunteer-user-form .btn-geolocate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-family: inherit;
+}
+
+.volunteer-user-form .btn-geolocate:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.volunteer-user-form .location-hint {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.volunteer-user-form .location-coordinates {
+    margin-top: 10px;
+}
+
+.volunteer-user-form .coordinate-display {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: #475569;
+    font-family: 'Monaco', 'Courier New', monospace;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+/* Need Categories */
+.volunteer-user-form .need-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.volunteer-user-form .need-category {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.volunteer-user-form .need-category:hover {
+    border-color: #2563eb;
+    background: #dbeafe;
+}
+
+.volunteer-user-form .need-category.selected {
+    border-color: #2563eb;
+    background: #dbeafe;
+}
+
+.volunteer-user-form .need-category input {
+    display: none;
+}
+
+.volunteer-user-form .category-icon {
+    font-size: 24px;
+    width: 32px;
+    text-align: center;
+}
+
+.volunteer-user-form .category-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+/* Textarea */
+.volunteer-user-form .textarea-container {
+    position: relative;
+}
+
+.volunteer-user-form .textarea-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.volunteer-user-form .char-count {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Urgency Options */
+.volunteer-user-form .urgency-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.volunteer-user-form .urgency-option {
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.volunteer-user-form .urgency-option:hover {
+    border-color: var(--urgency-color);
+}
+
+.volunteer-user-form .urgency-option.selected {
+    border-color: var(--urgency-color);
+    background: color-mix(in srgb, var(--urgency-color) 10%, transparent);
+}
+
+.volunteer-user-form .urgency-option input {
+    display: none;
+}
+
+.volunteer-user-form .urgency-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.volunteer-user-form .urgency-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--urgency-color);
+}
+
+.volunteer-user-form .urgency-desc {
+    font-size: 12px;
+    color: #475569;
+}
+
+/* Media Upload */
+.volunteer-user-form .media-upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.volunteer-user-form .upload-container {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.volunteer-user-form .upload-area {
+    padding: 60px 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+}
+
+.volunteer-user-form .upload-area:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.volunteer-user-form .upload-icon {
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.volunteer-user-form .upload-text h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.volunteer-user-form .upload-text p {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.volunteer-user-form .upload-subtext {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.volunteer-user-form .file-input-hidden {
+    display: none;
+}
+
+.volunteer-user-form .upload-preview {
+    padding: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .preview-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 16px;
+}
+
+.volunteer-user-form .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.volunteer-user-form .preview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .preview-image {
+    width: 40px;
+    height: 40px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.volunteer-user-form .preview-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.volunteer-user-form .preview-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.volunteer-user-form .preview-size {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.volunteer-user-form .preview-remove {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.volunteer-user-form .preview-remove:hover {
+    background: #e2e8f0;
+    color: #ef4444;
+}
+
+.volunteer-user-form .media-guidelines {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #2563eb;
+}
+
+.volunteer-user-form .media-guidelines h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.volunteer-user-form .media-guidelines ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.volunteer-user-form .media-guidelines li {
+    font-size: 14px;
+    color: #334155;
+    padding-left: 20px;
+    position: relative;
+}
+
+.volunteer-user-form .media-guidelines li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+/* Review Section */
+.volunteer-user-form .review-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.volunteer-user-form .review-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .review-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .review-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.volunteer-user-form .review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.volunteer-user-form .review-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    min-width: 120px;
+}
+
+.volunteer-user-form .review-value {
+    font-size: 14px;
+    color: #1e293b;
+    text-align: right;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.volunteer-user-form .urgency-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Declaration */
+.volunteer-user-form .declaration-section {
+    margin-top: 20px;
+}
+
+.volunteer-user-form .declaration-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: #fff7ed;
+    border: 2px solid #fed7aa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.volunteer-user-form .declaration-checkbox:hover {
+    border-color: #fb923c;
+    background: #ffedd5;
+}
+
+.volunteer-user-form .declaration-checkbox input {
+    margin-top: 4px;
+}
+
+.volunteer-user-form .declaration-text {
+    flex: 1;
+}
+
+.volunteer-user-form .declaration-text strong {
+    font-size: 16px;
+    color: #c2410c;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.volunteer-user-form .declaration-text p {
+    font-size: 14px;
+    color: #ea580c;
+    line-height: 1.5;
+}
+
+.volunteer-user-form .checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #94a3b8;
+    border-radius: 4px;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.volunteer-user-form .declaration-checkbox input:checked+.checkmark {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.volunteer-user-form .declaration-checkbox input:checked+.checkmark:after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Submission Info */
+.volunteer-user-form .submission-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.volunteer-user-form .info-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.volunteer-user-form .timestamp {
+    font-size: 13px;
+    color: #475569;
+    font-family: 'Monaco', 'Courier New', monospace;
+}
+
+/* Navigation Buttons */
+.volunteer-user-form .form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    margin-top: auto;
+    border-top: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .form-navigation button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 140px;
+    font-family: inherit;
+}
+
+.volunteer-user-form .form-navigation button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.volunteer-user-form .btn-secondary {
+    background: white;
+    color: #334155;
+    border: 2px solid #cbd5e1;
+}
+
+.volunteer-user-form .btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+}
+
+.volunteer-user-form .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.volunteer-user-form .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.volunteer-user-form .btn-submit {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.volunteer-user-form .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Footer */
+.volunteer-user-form .form-footer {
+    padding: 24px 40px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.volunteer-user-form .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.volunteer-user-form .footer-info {
+    display: flex;
+    gap: 24px;
+}
+
+.volunteer-user-form .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.volunteer-user-form .footer-note {
+    font-size: 13px;
+    color: #64748b;
+    text-align: right;
+}
+
+/* Section Footers */
+.volunteer-user-form .section-footer {
+    margin-top: 20px;
+}
+
+.volunteer-user-form .info-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #2563eb;
+}
+
+.volunteer-user-form .security-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+    padding: 12px 16px;
+    background: #f0f9ff;
+    border-radius: 8px;
+    border: 1px solid #bae6fd;
+}
+
+/* Animations */
+@keyframes formSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes formFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .volunteer-user-form .form-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .volunteer-user-form .form-sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .volunteer-user-form .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-user-form .need-categories {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .volunteer-user-form {
+        padding: 10px;
+    }
+
+    .volunteer-user-form .form-header {
+        padding: 20px;
+    }
+
+    .volunteer-user-form .form-content {
+        padding: 20px;
+    }
+
+    .volunteer-user-form .header-content h1 {
+        font-size: 24px;
+    }
+
+    .volunteer-user-form .section-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .volunteer-user-form .section-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .volunteer-user-form .form-navigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .volunteer-user-form .form-navigation button {
+        width: 100%;
+    }
+
+    .volunteer-user-form .footer-content {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .volunteer-user-form .footer-info {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .volunteer-user-form .urgency-options {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-user-form .review-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .volunteer-user-form .review-label {
+        min-width: auto;
+    }
+
+    .volunteer-user-form .review-value {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .volunteer-user-form .form-header {
+        padding: 16px;
+    }
+
+    .volunteer-user-form .form-content {
+        padding: 16px;
+    }
+
+    .volunteer-user-form .preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-user-form .declaration-checkbox {
+        padding: 16px;
+    }
+}

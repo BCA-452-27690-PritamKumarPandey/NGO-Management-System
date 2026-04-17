@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  min-width: 100%;
+  animation: marquee 12s linear infinite;
+}
+
+/* Global layout constraints to keep pages a consistent width/height */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Page container: centered, fixed max width and minimal height to avoid layout shifts */
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  /* fixed max width for all pages */
+  margin-left: auto;
+  margin-right: auto;
+  min-height: calc(100vh - 6rem);
+  /* leave space for header/footer */
+}
